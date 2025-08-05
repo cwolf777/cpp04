@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/04 18:05:23 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/05 11:12:17 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/05 17:32:09 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ int main ()
 	j->makeSound();
 	wa->makeSound();
 	wc->makeSound();
+	std::cout << std::endl;
 
 	delete meta;
 	delete j;
