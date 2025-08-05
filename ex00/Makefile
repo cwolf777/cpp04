@@ -3,7 +3,7 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++17
 
 NAME = main
 
-SRCS = main.cpp Animal.cpp Dog.cpp Cat.cpp ./wrong_dir/WrongAnimal.cpp ./wrong_dir/WrongCat.cpp
+SRCS = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongCat.cpp WrongAnimal.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 all: $(NAME)
