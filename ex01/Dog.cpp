@@ -6,13 +6,13 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 10:26:29 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/05 19:16:16 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/06 19:39:08 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Dog.hpp"
 
-Dog::Dog()
+Dog::Dog() //default werte
 {
 	_type = "Dog 🐶";
 	_myBrain = new Brain();
@@ -20,8 +20,7 @@ Dog::Dog()
 }
 Dog::Dog(const Dog& other) : Animal(other) 
 {
-	_myBrain = new Brain();
-	this->_myBrain = other._myBrain;
+	_myBrain = new Brain(*other._myBrain);
 };
 
 Dog& Dog::operator=(const Dog& other)
@@ -30,23 +29,27 @@ Dog& Dog::operator=(const Dog& other)
 	{
 		_type = other._type;
 
-		if (_myBrain && other._myBrain)
+		if (_myBrain)
 		{
-			for (int i = 0; i < 100; i++)
-			{
-				this->_myBrain = other._myBrain;
-			}
+			delete _myBrain;
 		}
+		_myBrain = new Brain(*other._myBrain);
 	}
 	return *this;
 }
 
 Dog::~Dog()
 {
+	delete _myBrain;
 	std::cout << "Dog Destructor called" << std::endl;
 }
 
 void Dog::makeSound() const
 {
 	std::cout << "Wuff 🐶" << std::endl;
+}
+
+Brain* Dog::getBrain()
+{
+	return _myBrain;
 }

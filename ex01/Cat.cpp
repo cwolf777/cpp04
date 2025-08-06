@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 09:58:34 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/05 19:52:58 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/06 15:12:39 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,9 @@ Cat::~Cat()
 void Cat::makeSound() const
 {
 	std::cout << "Maiu 🐱" << std::endl;
+}
+
+Brain& Cat::getBrain() const
+{
+	return *_myBrain;
 }

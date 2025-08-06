@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/04 18:05:23 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/05 19:03:32 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/06 20:25:17 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,45 @@
 #include "Animal.hpp"
 #include "Cat.hpp"
 #include "Dog.hpp"
+#include "Brain.hpp"
 
 int main ()
 {
-	const Animal* j = new Dog();
-	const Animal* i = new Cat();
+	Animal* zoo[5];
+	for (int i = 0; i < 5; i++)
+	{
+		if (i % 2 == 0)
+			zoo[i] = new Dog();
+		else
+			zoo[i] = new Cat();
+	}
+	
 	std::cout << std::endl;
-	
-	
-	delete j;
+
+	for (int i = 0; i < 5; i++)
+	{
+		delete zoo[i];
+	}
+
+	std::cout << std::endl;
+
+	Dog *i = new Dog();
+	i->getBrain()->setIdea("🐶: chase the mailman", 0);
+	std::cout << i->getBrain()->getIdea(0) << std::endl;
+	Dog newDog(*i);
+	std::cout << newDog.getBrain()->getIdea(0) << std::endl;
 	delete i;
 
+	std::cout << std::endl;
+
+	Cat j;
+	Cat newCat;
+	j.getBrain().setIdea("🐱: Get me off the tree human", 0);
+	newCat = j;
+	std::cout << newCat.getBrain().getIdea(0) << std::endl;
+
+	std::cout << std::endl;
+
+	
 	return 0;
 }

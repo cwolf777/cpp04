@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 10:20:51 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/05 19:13:21 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/06 19:39:24 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,6 @@ class Dog : public Animal
 		~Dog();
 	
 		void makeSound() const override;
+		Brain* getBrain();
 };
 
