@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/04 18:05:23 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/05 17:32:09 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/10 10:30:36 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,16 @@ int main ()
 	wc->makeSound();
 	std::cout << std::endl;
 
+	const WrongCat* wc1 = new WrongCat();
+	wc1->makeSound();
+	std::cout << std::endl;
+
 	delete meta;
 	delete j;
 	delete i;
 	delete wa;
 	delete wc;
+	delete wc1;
 
 	return 0;
 }
