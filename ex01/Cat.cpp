@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 09:58:34 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/06 15:12:39 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/10 10:47:57 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ Cat::Cat()
 	std::cout << "Cat Constructor called" << std::endl;
 }
 
-Cat::Cat(const Cat& other) : Animal(other) //type kopiert?
+Cat::Cat(const Cat& other) : Animal(other)
 {
-	_myBrain = new Brain(*other._myBrain); //warum *
+	_myBrain = new Brain(*other._myBrain);
 }
 
 Cat& Cat::operator=(const Cat& other)

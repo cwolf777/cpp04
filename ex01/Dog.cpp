@@ -6,13 +6,13 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 10:26:29 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/06 19:39:08 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/10 10:49:58 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Dog.hpp"
 
-Dog::Dog() //default werte
+Dog::Dog()
 {
 	_type = "Dog 🐶";
 	_myBrain = new Brain();
@@ -49,7 +49,7 @@ void Dog::makeSound() const
 	std::cout << "Wuff 🐶" << std::endl;
 }
 
-Brain* Dog::getBrain()
+Brain* Dog::getBrain() const
 {
 	return _myBrain;
 }
